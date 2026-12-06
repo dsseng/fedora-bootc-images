@@ -65,6 +65,14 @@ jobs:
           chmod 0644 output/qcow2/disk.qcow2
           ls -lh output/disk.img output/qcow2/disk.qcow2
 
+      - name: Push qcow2
+        uses: actions/upload-artifact@v7
+        with:
+          path: output/qcow2/disk.qcow2
+          compression-level: 0
+          if-no-files-found: error
+          archive: false
+
       - name: Push ContainerDisk
         run: |
           IMAGE_TAG=${{ env.REGISTRY }}/${{ github.repository }}:${{ github.sha }}
