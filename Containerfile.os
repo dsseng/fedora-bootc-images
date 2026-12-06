@@ -30,7 +30,7 @@ RUN dnf update -y && dnf install -y --setopt=install_weak_deps=False \
     gcc gcc-c++ llvm-devel clang-tools-extra lld lldb \
     compiler-rt libcxx-devel libcxxabi-devel \
     cmake ninja-build meson ccache bear gdb valgrind perf elfutils \
-    binutils-devel zlib-ng-compat-devel zstd-devel libxml2-devel \
+    binutils-devel zlib-ng-compat-devel libzstd-devel libxml2-devel \
     ncurses-devel libffi-devel python3-devel python3-psutil swig \
     clangd \
     golang gopls \
