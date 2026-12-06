@@ -12,7 +12,8 @@ RUN dnf update -y && dnf install -y --setopt=install_weak_deps=False \
     curl wget \
     tar \
     procps-ng htop \
-    iproute \
+    iproute iproute-tc \
+    iptables-nft nftables conntrack-tools ethtool socat \
     iputils \
     git git-lfs \
     tmux \
@@ -23,11 +24,23 @@ RUN dnf update -y && dnf install -y --setopt=install_weak_deps=False \
     glibc-langpack-en \
     eza du-dust \
     dnf5-plugins \
-    kubectl kind \
-    moby-engine docker-buildx \
+    kubectl kind helm k9s \
+    moby-engine docker-buildx docker-compose \
     clang llvm \
+    gcc gcc-c++ llvm-devel clang-tools-extra lld lldb \
+    compiler-rt libcxx-devel libcxxabi-devel \
+    cmake ninja-build meson ccache bear gdb valgrind perf elfutils \
+    binutils-devel zlib-ng-compat-devel zstd-devel libxml2-devel \
+    ncurses-devel libffi-devel python3-devel python3-psutil swig \
+    clangd \
     golang gopls \
+    golangci-lint delve bpftool libbpf-devel \
+    nodejs npm sqlite-devel pam-devel git-lfs gnupg2 make yq \
     tshark \
+    rustup \
+    libcap-ng-devel libseccomp-devel openssl-devel libfdt-devel \
+    dtc acpica-tools mtools dosfstools e2fsprogs qemu-img \
+    musl-gcc musl-libc-static pkgconf-pkg-config \
     && dnf rm -y linux-firmware-* *-firmware fwupd* irqbalance thermald tuned btrfs-progs nvme-cli sssd* \
     && dnf autoremove -y \
     && dnf clean all
