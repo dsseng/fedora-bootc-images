@@ -22,28 +22,49 @@ RUN dnf update -y && dnf install -y --setopt=install_weak_deps=False \
     fish fzf \
     jq fastfetch \
     glibc-langpack-en \
-    eza du-dust \
+    eza du-dust xxd \
     dnf5-plugins \
     kubectl kind helm k9s \
     moby-engine docker-buildx docker-compose \
-    clang llvm \
-    gcc gcc-c++ llvm-devel clang-tools-extra lld lldb \
-    compiler-rt libcxx-devel libcxxabi-devel \
+    clang llvm clang-devel llvm-devel \
+    gcc gcc-c++ clang-tools-extra lld lldb mold \
+    compiler-rt libcxx-devel libcxxabi-devel libunwind-devel glibc-static \
     cmake ninja-build meson ccache bear gdb valgrind perf elfutils \
     binutils-devel zlib-ng-compat-devel libzstd-devel libxml2-devel \
-    ncurses-devel libffi-devel python3-devel python3-psutil swig \
+    ncurses-devel libffi-devel python3-devel python3-psutil uv swig \
     clangd \
     golang gopls \
     golangci-lint delve bpftool libbpf-devel \
-    nodejs npm sqlite-devel pam-devel git-lfs gnupg2 make yq \
+    nodejs24-npm sqlite-devel pam-devel git-lfs gnupg2 make yq \
     tshark \
     rustup \
     libcap-ng-devel libseccomp-devel openssl-devel libfdt-devel \
     dtc acpica-tools mtools dosfstools e2fsprogs qemu-img \
     musl-gcc musl-libc-static pkgconf-pkg-config \
+    waypipe xwayland-satellite mesa-dri-drivers vulkan-loader mesa-vulkan-drivers \
+    gstreamer1-devel gstreamer1-plugins-good gstreamer1-plugins-bad-free \
+    glib2-devel gobject-introspection \
+    rubberband-devel boost-devel alsa-lib-devel glib2-devel glibmm2.4-devel \
+    libsndfile-devel libcurl-devel libarchive-devel liblo-devel aubio-devel \
+    cairo-devel cairomm-devel fluidsynth-devel fontconfig-devel libX11-devel \
+    libXext-devel libXrandr-devel libltc-devel pango-devel pangomm-devel \
+    readline-devel serd-devel sord-devel taglib-devel vamp-plugin-sdk-devel \
+    libjpeg-turbo-devel lv2-devel sratom-devel lilv-devel libXi-devel \
+    liblrdf-devel cppunit-devel readline-static which libgit2_1.9-devel \
+    protobuf-devel libwebsockets-devel qm-dsp1.7-devel glslang \
+    vulkan-devel spirv-tools glm-devel libsecret-devel pahole \
+    gtest-devel bison byacc flex bc python3-mako spirv-llvm-translator-devel \
+    wayland-protocols-devel dbus-devel expat-devel freetype-devel gperf \
+    harfbuzz-devel libtool libXcursor-devel libxkbcommon-devel libxkbcommon-x11 \
+    libXmu-devel mesa-libEGL-devel mesa-libGL-devel \
     && dnf rm -y linux-firmware-* *-firmware fwupd* irqbalance thermald tuned btrfs-progs nvme-cli sssd* \
     && dnf autoremove -y \
     && dnf clean all
+
+RUN RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo rustup-init -y --no-modify-path \
+    --profile minimal \
+    --default-toolchain stable \
+    --component clippy --component rustfmt --component rust-analyzer --component rust-src
 
 # Failing/useless on an RO systeml
 RUN systemctl mask \
