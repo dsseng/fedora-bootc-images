@@ -35,7 +35,7 @@ jobs:
       - name: bootc-install
         run: |
           mkdir -p output/qcow2
-          truncate -s 8G output/disk.img
+          truncate -s 16G output/disk.img
 
           sudo podman run --rm --privileged \
             --security-opt label=type:unconfined_t \
