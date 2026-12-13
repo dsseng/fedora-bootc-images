@@ -72,7 +72,9 @@ RUN systemctl mask \
     systemd-boot-random-seed.service \
     systemd-boot-update.service \
     bootc-fetch-apply-updates.timer \
-    bootc-fetch-apply-updates.service
+    bootc-fetch-apply-updates.service \
+    systemd-tmpfiles-clean.timer \
+    avahi-daemon.service
 
 COPY 10-dns-resolved.conf /etc/NetworkManager/conf.d/10-dns-resolved.conf
 RUN ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
