@@ -12,15 +12,15 @@ RUN dnf update -y && dnf install -y --setopt=install_weak_deps=False \
     curl wget \
     tar \
     procps-ng htop \
-    iproute iproute-tc \
+    iproute iproute-tc iperf3 \
     iptables-nft nftables conntrack-tools ethtool socat \
     iputils \
     git git-lfs \
-    tmux \
+    tmux rclone restic qalculate \
     nano helix ripgrep fd-find \
     zsh zsh-autosuggestions zsh-syntax-highlighting \
-    fish fzf \
-    jq fastfetch \
+    fish fzf atuin \
+    jq fastfetch onefetch \
     glibc-langpack-en \
     eza du-dust xxd tree bat diffoscope pgpdump 7zip-standalone \
     dnf5-plugins \
