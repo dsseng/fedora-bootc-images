@@ -89,8 +89,6 @@ COPY setup-root-conf.toml /usr/lib/composefs/setup-root-conf.toml
 
 COPY zram-generator.conf /etc/systemd/zram-generator.conf
 
-RUN ldconfig
-
 RUN systemctl enable \
     systemd-resolved.service \
     NetworkManager.service \
